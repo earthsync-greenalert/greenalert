@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GreenAlert by Earth Sync</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF4EF;--sf:#fff;--ink:#17302B;--mu:#5B7770;--pri:#0F5C4D;--pi:#fff;--ac:#F2B632;--ln:#CFDDD5;--bad:#C2452F}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1C19;--sf:#162824;--ink:#E4EFE9;--mu:#93AEA5;--pri:#4FC9A0;--pi:#07241C;--ln:#28403A;--bad:#F08A74}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--pri)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:980px;margin:0 auto}
+.brand{font-weight:800;font-size:22px;color:var(--pri)}
+.brand small{font:500 12px Figtree,sans-serif;color:var(--mu);margin-left:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px;max-width:980px;margin:0 auto}
+.nb{border:1px solid var(--ln);background:transparent;border-radius:99px;padding:7px 14px;cursor:pointer}
+.nb.on{background:var(--pri);color:var(--pi);border-color:var(--pri)}
+.btn{background:var(--pri);color:var(--pi);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.auth{display:grid;gap:20px;padding:16px;max-width:980px;margin:0 auto}
+@media(min-width:820px){.auth{grid-template-columns:1.2fr 1fr;align-items:start;padding-top:40px}}
+.hero h1{font-size:clamp(34px,7vw,56px);line-height:1.02;font-weight:800}
+.hero p{color:var(--mu);max-width:46ch}
+.pipe{list-style:none;padding:0;margin:20px 0;display:grid;border-left:3px solid var(--pri)}
+.pipe li{padding:6px 0 6px 14px;position:relative}
+.pipe li::before{content:"";position:absolute;left:-9px;top:13px;width:15px;height:15px;border-radius:50%;background:var(--ac);border:3px solid var(--bg)}
+.pipe b{display:block;font-family:'Bricolage Grotesque',sans-serif}
+.pipe span{color:var(--mu);font-size:14px}
+.strip{display:flex;gap:22px;flex-wrap:wrap}
+.strip div b{font:800 28px 'Bricolage Grotesque',sans-serif;color:var(--pri);display:block;line-height:1}
+.strip div span{font-size:13px;color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px}
+.seg{display:flex;gap:6px;margin-bottom:12px}
+.seg button{flex:1}
+label{display:block;font-weight:500;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px}
+textarea{min-height:80px;resize:vertical}
+.err{color:var(--bad);min-height:20px;font-size:14px;margin:8px 0 0}
+.hint{font-size:13px;color:var(--mu);margin-top:10px}
+h2{font-size:24px;margin:18px 0 10px}
+.list{display:grid;gap:12px}
+.cmp h3{font-size:18px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.tag{font-size:12px;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;white-space:nowrap;color:var(--mu)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:4px 0 8px}
+.tl{list-style:none;display:flex;padding:0;margin:14px 0}
+.tl li{flex:1;text-align:center;font-size:11px;color:var(--mu);position:relative}
+.tl li i{display:block;width:14px;height:14px;border-radius:50%;background:var(--ln);margin:0 auto 4px;position:relative;z-index:1}
+.tl li::before{content:"";position:absolute;top:6px;left:-50%;width:100%;height:3px;background:var(--ln)}
+.tl li:first-child::before{display:none}
+.tl li.on i,.tl li.on::before{background:var(--pri)}
+.tl li.now i{background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 35%,transparent)}
+.tl li.now{color:var(--ink);font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:8px}
+details{margin-top:8px;font-size:13px;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat b{font:800 34px 'Bricolage Grotesque',sans-serif;color:var(--pri);display:block;line-height:1.1}
+.stat span{font-size:13px;color:var(--mu)}
+.bar{margin:10px 0}
+.bar div.t{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.bar .tr{height:12px;background:var(--bg);border-radius:6px;overflow:hidden;position:relative;margin-top:4px}
+.bar .a{position:absolute;inset:0 auto 0 0;background:var(--ln)}
+.bar .b{position:absolute;inset:0 auto 0 0;background:var(--pri)}
+.two{display:grid;gap:12px}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.ph img{max-width:100%;max-height:180px;border-radius:10px;margin-top:6px}
+.pics{display:flex;gap:8px;margin:8px 0}
+.pics figure{margin:0;flex:1}
+.pics img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+.pics figcaption{font-size:12px;color:var(--mu)}
+#msg{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;display:none;z-index:9;max-width:90vw}
+.empty{color:var(--mu);padding:20px;text-align:center;border:1px dashed var(--ln);border-radius:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,getDoc,addDoc,updateDoc,onSnapshot,query,orderBy,arrayUnion} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyCYFlqPEtIH2YSR1pvPQ7_Kv7yj9snaKOo",
+  authDomain:"greenalert-earthsync.firebaseapp.com",
+  projectId:"greenalert-earthsync",
+  storageBucket:"greenalert-earthsync.firebasestorage.app",
+  messagingSenderId:"311513074157",
+  appId:"1:311513074157:web:1130542fb1e0fb3670bfe4"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const ORG_CODE='EARTHSYNC2026'; // change this before the demo
+
+const CATS={
+ waste:{label:'Garbage and waste',org:'Municipal Corporation',unit:'kg of waste cleared'},
+ water:{label:'Water pollution',org:'Water Board',unit:'litres of water restored'},
+ air:{label:'Air pollution',org:'Pollution Control Board',unit:'emission sources stopped'},
+ trees:{label:'Illegal tree cutting',org:'Forest Department',unit:'trees protected'}
+};
+const ORGS=[...new Set(Object.values(CATS).map(c=>c.org))];
+const STAGES=['Reported','Routed to organisation','Action in progress','Resolved','Verified by citizen'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+let cur=null,nav='',tab='login',role='user',authErr='',guest=false,complaints=[],ready=false,dirty=false,busy=false;
+let tmpPhoto='',tmpLoc=null,proofs={};
+
+function toast(m){const e=$('msg');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+function showErr(m){authErr=m;const e=$('err');if(e)e.textContent=m}
+function errMsg(e){const c=e&&e.code||'';
+ if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Wrong email or password.';
+ if(c==='auth/email-already-in-use')return 'That email already has an account. Log in instead.';
+ if(c==='auth/weak-password')return 'Use a password of at least 6 characters.';
+ if(c==='auth/invalid-email')return 'Enter a valid email.';
+ if(c==='auth/network-request-failed')return 'No internet connection.';
+ return 'Something went wrong. Try again.'}
+
+onAuthStateChanged(auth,async u=>{
+ if(busy)return;
+ cur=null;
+ if(u){try{const s=await getDoc(doc(db,'users',u.uid));if(s.exists()){cur={uid:u.uid,...s.data()};nav=cur.role==='user'?'report':'queue'}}catch(e){toast('Could not load your profile.')}}
+ ready=true;render()
+});
+onSnapshot(query(collection(db,'complaints'),orderBy('date','desc')),snap=>{
+ complaints=snap.docs.map(d=>({id:d.id,...d.data()}));
+ if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){dirty=true}else render()
+},()=>toast('Cannot load reports. Check the Firestore rules.'));
+document.addEventListener('focusout',()=>setTimeout(()=>{if(dirty&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){dirty=false;render()}},250));
+
+function setTab(t){tab=t;authErr='';render()}
+function setRole(r){role=r;authErr='';render()}
+function setNav(n){nav=n;tmpPhoto='';tmpLoc=null;render()}
+function setGuest(){guest=true;nav='all';render()}
+function goAuth(){guest=false;render()}
+async function logout(){await signOut(auth)}
+async function doAuth(){
+ const email=$('ae').value.trim().toLowerCase(),pass=$('ap').value;
+ if(!email||!pass)return showErr('Enter your email and password.');
+ try{
+  if(tab==='login'){await signInWithEmailAndPassword(auth,email,pass);return}
+  const name=$('an').value.trim();if(!name)return showErr('Enter your name.');
+  let org='';
+  if(role==='organisation'){org=$('ao').value;if($('ac').value.trim()!==ORG_CODE)return showErr('Wrong organisation access code.')}
+  busy=true;
+  const c=await createUserWithEmailAndPassword(auth,email,pass);
+  const prof={name,role,org};
+  await setDoc(doc(db,'users',c.user.uid),prof);
+  cur={uid:c.user.uid,...prof};nav=role==='user'?'report':'queue';busy=false;render()
+ }catch(e){busy=false;showErr(errMsg(e))}
+}
+
+function readPhoto(input,cb){const f=input.files&&input.files[0];if(!f)return cb('');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.7))};im.src=r.result};r.readAsDataURL(f)}
+function pickPhoto(input){readPhoto(input,d=>{tmpPhoto=d;$('pv').innerHTML=d?'<img src="'+d+'" alt="Selected photo">':''})}
+function pickProof(input,id){readPhoto(input,d=>{proofs[id]=d;$('pp'+id).innerHTML=d?'<img src="'+d+'" alt="Proof photo">':''})}
+function useLoc(){
+ if(!navigator.geolocation)return toast('Location is not available on this device.');
+ toast('Getting your location...');
+ navigator.geolocation.getCurrentPosition(p=>{
+  tmpLoc={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};
+  const l=$('rl');if(l&&!l.value)l.value='GPS location';
+  $('lc').textContent='Location captured: '+tmpLoc.lat+', '+tmpLoc.lng
+ },()=>toast('Location is blocked. Type the place instead.'),{enableHighAccuracy:true,timeout:10000})
+}
+async function submitReport(){
+ const g=i=>$(i).value.trim();
+ const cat=g('rc'),t=g('rt'),l=g('rl'),d=g('rd');
+ if(!t||!l)return toast('Add a title and a location.');
+ const o=CATS[cat].org,n=Date.now();
+ try{
+  await addDoc(collection(db,'complaints'),{title:t,cat,loc:l,desc:d,by:cur.uid,byName:cur.name,org:o,stage:1,impact:0,note:'',date:n,photo:tmpPhoto,proof:'',lat:tmpLoc?tmpLoc.lat:null,lng:tmpLoc?tmpLoc.lng:null,log:[{t:n,x:'Reported by '+cur.name},{t:n,x:'Routed to '+o}]});
+  tmpPhoto='';tmpLoc=null;nav='mine';render();toast('Sent to '+o+'. Everyone can see it now.')
+ }catch(e){toast('Could not send. Try a smaller photo or check your connection.')}
+}
+async function act(id,t){
+ const c=complaints.find(x=>x.id===id);if(!c)return;
+ const ref=doc(db,'complaints',id),lg=x=>arrayUnion({t:Date.now(),x});
+ try{
+  if(t==='start')await updateDoc(ref,{stage:2,log:lg(c.org+' started action')});
+  if(t==='resolve'){
+   const n=$('n'+id).value.trim(),i=+$('i'+id).value;
+   if(!n||!(i>0)||!proofs[id])return toast('Add a proof note, a proof photo and the impact amount.');
+   await updateDoc(ref,{stage:3,impact:i,note:n,proof:proofs[id],log:lg('Marked resolved: '+n)});delete proofs[id]}
+  if(t==='ok')await updateDoc(ref,{stage:4,log:lg('Citizen verified the fix')});
+  if(t==='no')await updateDoc(ref,{stage:2,impact:0,proof:'',log:lg('Citizen says it is not fixed. Reopened.')});
+ }catch(e){toast('Update failed. Check your connection.')}
+}
+Object.assign(window,{setTab,setRole,setNav,setGuest,goAuth,logout,doAuth,pickPhoto,pickProof,useLoc,submitReport,act});
+
+const timeline=c=>'<ol class="tl">'+STAGES.map((s,i)=>`<li class="${i<=c.stage?'on':''} ${i===c.stage?'now':''}"><i></i>${s}</li>`).join('')+'</ol>';
+function actions(c){
+ const u=CATS[c.cat].unit;
+ if(cur&&cur.role==='organisation'&&cur.org===c.org){
+  if(c.stage===1)return `<div class="acts"><button class="btn" onclick="act('${c.id}','start')">Start action</button></div>`;
+  if(c.stage===2)return `<label for="n${c.id}">Proof of resolution</label><input id="n${c.id}" placeholder="What was done?"><label for="p${c.id}">Proof photo</label><input id="p${c.id}" type="file" accept="image/*" capture="environment" onchange="pickProof(this,'${c.id}')"><div id="pp${c.id}" class="ph">${proofs[c.id]?`<img src="${proofs[c.id]}" alt="Proof photo">`:''}</div><label for="i${c.id}">Impact (${u})</label><input id="i${c.id}" type="number" min="1" inputmode="numeric"><div class="acts"><button class="btn" onclick="act('${c.id}','resolve')">Mark resolved</button></div>`;
+  if(c.stage===3)return `<div class="note">Waiting for the citizen to verify.</div>`;
+ }else if(cur&&c.by===cur.uid&&c.stage===3){
+  return `<div class="note">${esc(c.org)} says: ${esc(c.note)} (${c.impact} ${u})</div><div class="acts"><button class="btn" onclick="act('${c.id}','ok')">Confirm it is fixed</button><button class="btn bad" onclick="act('${c.id}','no')">Not fixed</button></div>`;
+ }
+ if(c.stage===4)return `<div class="note">Verified. Impact: ${c.impact} ${u}.</div>`;
+ return '';
+}
+function card(c){
+ const pics=(c.photo||c.proof)?`<div class="pics">${c.photo?`<figure><img src="${c.photo}" alt="Reported problem"><figcaption>Before</figcaption></figure>`:''}${c.proof?`<figure><img src="${c.proof}" alt="Proof of resolution"><figcaption>After</figcaption></figure>`:''}</div>`:'';
+ const map=c.lat!=null?`<a href="https://www.google.com/maps?q=${c.lat},${c.lng}" target="_blank" rel="noopener">Open on map</a>`:'';
+ return `<article class="card cmp"><div class="top"><h3>${esc(c.title)}</h3><span class="tag">${CATS[c.cat].label}</span></div>
+ <div class="meta"><span>${esc(c.loc)}</span><span>${fmt(c.date)}</span><span>By ${esc(c.byName||'Citizen')}</span><span>Handled by ${esc(c.org)}</span>${map}</div>
+ ${c.desc?`<p style="margin:0">${esc(c.desc)}</p>`:''}${pics}${timeline(c)}${actions(c)}
+ <details><summary>History</summary>${(c.log||[]).map(l=>`<div>${fmt(l.t)}: ${esc(l.x)}</div>`).join('')}</details></article>`
+}
+const listOf=(a,msg)=>a.length?`<div class="list">${a.map(card).join('')}</div>`:`<div class="empty">${msg}</div>`;
+function stats(){
+ const t=complaints.length,v=complaints.filter(c=>c.stage===4).length;
+ return {t,v,w:complaints.filter(c=>c.stage===3).length,r:t?Math.round(v/t*100):0}
+}
+function impactView(){
+ const s=stats();
+ const bars=Object.entries(CATS).map(([k,c])=>{
+  const all=complaints.filter(x=>x.cat===k),ok=all.filter(x=>x.stage===4),sum=ok.reduce((a,x)=>a+(x.impact||0),0),p=all.length?ok.length/all.length*100:0;
+  return `<div class="bar"><div class="t"><span>${c.label}</span><span>${ok.length} of ${all.length} verified</span></div><div class="tr"><div class="a" style="width:${all.length?100:0}%"></div><div class="b" style="width:${p}%"></div></div><div class="hint" style="margin:2px 0 0">${sum.toLocaleString()} ${c.unit}</div></div>`}).join('');
+ const orgs=ORGS.map(o=>{const all=complaints.filter(x=>x.org===o);return `<div class="bar"><div class="t"><span>${o}</span><span>${all.filter(x=>x.stage===4).length} verified, ${all.filter(x=>x.stage<3).length} open</span></div></div>`}).join('');
+ return `<h2>Impact dashboard</h2><div class="stats"><div class="card stat"><b>${s.t}</b><span>Problems reported</span></div><div class="card stat"><b>${s.v}</b><span>Resolved and verified</span></div><div class="card stat"><b>${s.w}</b><span>Waiting for verification</span></div><div class="card stat"><b>${s.r}%</b><span>Verified resolution rate</span></div></div>
+ <div class="two" style="margin-top:12px"><div class="card"><h3>Environmental impact by problem</h3>${bars}</div><div class="card"><h3>Organisation accountability</h3>${orgs}<p class="hint">A complaint counts as resolved only after the citizen who reported it confirms the fix.</p></div></div>`
+}
+function authView(){
+ const s=stats();
+ const f=tab==='signup'?`<label for="an">Name</label><input id="an" autocomplete="name">`:'';
+ const o=tab==='signup'&&role==='organisation'?`<label for="ao">Organisation</label><select id="ao">${ORGS.map(x=>`<option>${x}</option>`).join('')}</select><label for="ac">Organisation access code</label><input id="ac" placeholder="Ask the Earth Sync team">`:'';
+ const r=tab==='signup'?`<div class="seg"><button class="nb ${role==='user'?'on':''}" onclick="setRole('user')">Citizen</button><button class="nb ${role==='organisation'?'on':''}" onclick="setRole('organisation')">Organisation</button></div>`:'';
+ return `<main class="auth"><section class="hero"><div class="brand">GreenAlert<small>by Earth Sync</small></div><h1 style="margin-top:18px">Report it. Route it. Track it. Verify it.</h1>
+ <p>Most apps stop at reporting. GreenAlert follows the problem until the right organisation fixes it and you confirm it.</p>
+ <ol class="pipe"><li><b>Problem identified</b><span>Citizen reports with photo and location</span></li><li><b>Responsible organisation reached</b><span>Routed automatically by problem type</span></li><li><b>Action tracked</b><span>Every step is visible to everyone</span></li><li><b>Resolution verified</b><span>Only the reporter can close it</span></li></ol>
+ <div class="strip"><div><b>${s.t}</b><span>reported</span></div><div><b>${s.v}</b><span>verified fixed</span></div><div><b>${s.r}%</b><span>resolution rate</span></div></div></section>
+ <section class="card"><div class="seg"><button class="nb ${tab==='login'?'on':''}" onclick="setTab('login')">Log in</button><button class="nb ${tab==='signup'?'on':''}" onclick="setTab('signup')">Sign up</button></div>
+ ${r}${f}${o}<label for="ae">Email</label><input id="ae" type="email" autocomplete="email"><label for="ap">Password</label><input id="ap" type="password" autocomplete="${tab==='login'?'current-password':'new-password'}">
+ <p class="err" id="err" role="alert">${esc(authErr)}</p><button class="btn" style="width:100%" onclick="doAuth()">${tab==='login'?'Log in':'Create account'}</button>
+ <button class="btn alt" style="width:100%;margin-top:8px" onclick="setGuest()">See all reports without logging in</button></section></main>`
+}
+function guestView(){
+ const body=nav==='impact'?impactView():`<h2>All reports</h2>${listOf(complaints,'No reports yet.')}`;
+ return `<header><div class="brand">GreenAlert<small>by Earth Sync</small></div><button class="btn" onclick="goAuth()">Log in</button></header>
+ <nav><button class="nb ${nav!=='impact'?'on':''}" onclick="setNav('all')">All reports</button><button class="nb ${nav==='impact'?'on':''}" onclick="setNav('impact')">Impact</button></nav><div class="wrap">${body}</div>`
+}
+function appView(){
+ const org=cur.role==='organisation';
+ const tabs=org?[['queue','Assigned to us'],['all','All reports'],['impact','Impact']]:[['report','Report a problem'],['all','All reports'],['mine','My complaints'],['impact','Impact']];
+ let body='';
+ if(nav==='report'){
+  body=`<h2>Report a problem</h2><div class="card"><label for="rc">Problem type</label><select id="rc">${Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c.label} (goes to ${c.org})</option>`).join('')}</select>
+  <label for="rt">Title</label><input id="rt" placeholder="Short summary"><label for="rl">Location</label><input id="rl" placeholder="Street, landmark or area"><div class="acts"><button class="btn alt" type="button" onclick="useLoc()">Use my current location</button></div><div class="hint" id="lc" style="margin-top:4px">${tmpLoc?'Location captured: '+tmpLoc.lat+', '+tmpLoc.lng:''}</div>
+  <label for="rp">Photo of the problem</label><input id="rp" type="file" accept="image/*" capture="environment" onchange="pickPhoto(this)"><div id="pv" class="ph">${tmpPhoto?`<img src="${tmpPhoto}" alt="Selected photo">`:''}</div>
+  <label for="rd">Details</label><textarea id="rd"></textarea>
+  <div class="acts"><button class="btn" onclick="submitReport()">Send to organisation</button></div></div>`
+ }else if(nav==='mine')body=`<h2>My complaints</h2>${listOf(complaints.filter(c=>c.by===cur.uid),'You have not reported anything yet. Report your first problem.')}`;
+ else if(nav==='queue')body=`<h2>Assigned to ${esc(cur.org)}</h2>${listOf(complaints.filter(c=>c.org===cur.org),'No complaints assigned yet.')}`;
+ else if(nav==='all')body=`<h2>All reports</h2>${listOf(complaints,'No reports yet.')}`;
+ else body=impactView();
+ return `<header><div class="brand">GreenAlert<small>${esc(cur.name)}</small></div><button class="btn alt" onclick="logout()">Log out</button></header>
+ <nav>${tabs.map(([k,l])=>`<button class="nb ${nav===k?'on':''}" onclick="setNav('${k}')">${l}</button>`).join('')}</nav><div class="wrap">${body}</div>`
+}
+function render(){
+ const a=$('app');
+ if(!ready){a.innerHTML='<div class="wrap">Loading GreenAlert...</div>';return}
+ a.innerHTML=cur?appView():(guest?guestView():authView())
+}
+render();
+</script>
+</body>
+</html>
